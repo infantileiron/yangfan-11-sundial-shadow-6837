@@ -40,6 +40,13 @@ def queue_run(body: RunRequest, account=Depends(analyst)):
 
 router.add_api_route("/runs/{run_id}", workspace.run_details, methods=["GET"])
 router.add_api_route("/runs/{run_id}/csv", exports.download, methods=["GET"])
+
+
+@router.post("/runs/{run_id}/requeue", status_code=202)
+def requeue_run(run_id: str, account=Depends(analyst)):
+    return runs.requeue_failed(run_id, account.email)
+
+
 router.add_api_route("/runs/{run_id}/handoff.csv", exports.signed_download, methods=["GET"])
 
 
